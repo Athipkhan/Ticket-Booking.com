@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Tickets</title>
+  <link rel="stylesheet" href="booking.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #1c1c2d, #2e3a59);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 1rem;
+      background-color: rgba(91, 193, 248, 0.664);
+      font-size: 1.5rem;
+      font-weight: bold;
+      animation: fadeDown 0.8s ease-in-out;
+    }
+    .booking-form {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: rgba(83, 170, 213, 0.69);
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(43, 193, 226, 0.66);
+      animation: fadeUp 1s ease;
+    }
+    label, select, input {
+      display: block;
+      width: 100%;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      padding: 0.5rem;
+      border-radius: 6px;
+      border: none;
+    }
+    .seat-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    .seat {
+      background-color: #444;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .seat.selected {
+      background-color: #00d4ff;
+    }
+    button {
+      margin-top: 1.5rem;
+      padding: 10px 20px;
+      background-color: #00d4ff;
+      border: none;
+      border-radius: 6px;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #00aacc;
+    }
+    .confirmation {
+      margin-top: 1.5rem;
+      background: #0e2034;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .hidden {
+      display: none;
+    }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+  <script>
+    window.onload = () => {
+      const params = new URLSearchParams(location.search);
+      const movie = params.get('movie') || 'Movie';
+      document.getElementById('movie-name').textContent = movie;
+      document.getElementById('movieTitle').textContent = movie;
+
+      const theaterSelect = document.getElementById('theater');
+      const dateTimeSection = document.getElementById('datetimeSection');
+      const dateInput = document.getElementById('date');
+      const timeSelect = document.getElementById('time');
+      const confirmDiv = document.getElementById('confirmation');
+
+      theaterSelect.addEventListener('change', () => {
+        if (theaterSelect.value) {
+          dateTimeSection.classList.remove('hidden');
+        } else {
+          dateTimeSection.classList.add('hidden');
+        }
+      });
+
+      document.querySelector('button').addEventListener('click', () => {
+        const selectedSeats = document.querySelectorAll('.seat.selected');
+        const movie = document.getElementById('movie-name').textContent;
+        const theater = theaterSelect.value;
+        const date = dateInput.value;
+        const time = timeSelect.value;
+
+        if (!theater || !date || !time || selectedSeats.length === 0) {
+          alert('Please select theater, date, time and at least one seat.');
+          return;
+        }
+
+        const seatList = Array.from(selectedSeats).map(seat => seat.textContent).join(', ');
+        confirmDiv.innerHTML = `
+          <h3>Booking Confirmed!</h3>
+          <strong>Movie:</strong> ${movie}<br>
+          <strong>Theater:</strong> ${theater}<br>
+          <strong>Date:</strong> ${date}<br>
+          <strong>Time:</strong> ${time}<br>
+          <strong>Seats:</strong> ${seatList}
+        `;
+        confirmDiv.classList.remove('hidden');
+      });
+    };
+
+    function toggleSeat(el) {
+      el.classList.toggle('selected');
+    }
+  </script>
+</head>
+<body>
+
+  <header><h1>Book Tickets</h1></header>
+
+  <main class="booking-form">
+    <h2 id="movieTitle">Movie</h2>
+
+    <label for="theater">Select Theater:</label>
+    <select id="theater" required>
+      <option value="">--Choose a Theater--</option>
+      <option value="Sathyam Cinemas">Sathyam Cinemas</option>
+      <option value="KG Cinemas">KG Cinemas</option>
+      <option value="INOX">INOX</option>
+    </select>
+
+    <div id="datetimeSection" class="hidden">
+      <label for="date">Select Date:</label>
+      <input type="date" id="date" required>
+
+      <label for="time">Select Time:</label>
+      <select id="time" required>
+        <option value="">--Choose Time--</option>
+        <option value="10:00 AM">10:00 AM</option>
+        <option value="1:00 PM">1:00 PM</option>
+        <option value="4:00 PM">4:00 PM</option>
+        <option value="7:00 PM">7:00 PM</option>
+      </select>
+    </div>
+
+    <h2 id="movie-name">Movie</h2>
+
+    <div class="seat-grid">
+      <!-- A row -->
+      <div class="seat" onclick="toggleSeat(this)">A1</div>
+      <div class="seat" onclick="toggleSeat(this)">A2</div>
+      <div class="seat" onclick="toggleSeat(this)">A3</div>
+      <div class="seat" onclick="toggleSeat(this)">A4</div>
+      <div class="seat" onclick="toggleSeat(this)">A5</div>
+      <div class="seat" onclick="toggleSeat(this)">A6</div>
+      <div class="seat" onclick="toggleSeat(this)">A7</div>
+      <div class="seat" onclick="toggleSeat(this)">A8</div>
+      <!-- B row -->
+      <div class="seat" onclick="toggleSeat(this)">B1</div>
+      <div class="seat" onclick="toggleSeat(this)">B2</div>
+      <div class="seat" onclick="toggleSeat(this)">B3</div>
+      <div class="seat" onclick="toggleSeat(this)">B4</div>
+      <div class="seat" onclick="toggleSeat(this)">B5</div>
+      <div class="seat" onclick="toggleSeat(this)">B6</div>
+      <div class="seat" onclick="toggleSeat(this)">B7</div>
+      <div class="seat" onclick="toggleSeat(this)">B8</div>
+    </div>
+
+    <button type="button">Confirm Booking</button>
+    <div id="confirmation" class="confirmation hidden"></div>
+  </main>
+</body>
+</html>
